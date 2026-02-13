@@ -1,0 +1,124 @@
+╔═══════════════════════════════════════════════════════════════╗
+║                                                               ║
+║       MIMIC PNEUMONIA DATASET MERGER - QUICK GUIDE           ║
+║                                                               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+📦 YOUR DATASETS (Already Extracted)
+═══════════════════════════════════════════════════════════════
+
+Where are your extracted folders?
+
+Example locations:
+   📁 D:\Downloads\mimic-iv-3.1\
+   📁 D:\Downloads\mimic-cxr-jpg-2.0.0.physionet.org\
+
+Or maybe:
+   📁 C:\Users\YourName\Downloads\physionet.org\files\mimiciv\3.1\
+   📁 C:\Users\YourName\Downloads\mimic-cxr\
+
+
+🔧 SETUP (3 Simple Steps)
+═══════════════════════════════════════════════════════════════
+
+STEP 1: Install Requirements
+────────────────────────────────────────────────────────────────
+   Open PowerShell in this folder and run:
+   
+   pip install -r requirements.txt
+
+
+STEP 2: Find Your Datasets (Optional)
+────────────────────────────────────────────────────────────────
+   If you don't know where your extracted folders are:
+   
+   python find_my_datasets.py
+   
+   This will search and show you where they are!
+
+
+STEP 3: Update Paths
+────────────────────────────────────────────────────────────────
+   Open: merge_mimic_pneumonia.py
+   
+   Find lines 17-18 and update:
+   
+   MIMIC_IV_PATH = r"D:\your\actual\path\to\mimic-iv-3.1"
+   MIMIC_CXR_PATH = r"D:\your\actual\path\to\mimic-cxr"
+   
+   ⚠️ Important: Use the full path to your EXTRACTED folders!
+   ⚠️ Keep the r before the quotes: r"path\here"
+
+
+🚀 RUN THE SCRIPT
+═══════════════════════════════════════════════════════════════
+
+After updating the paths, run:
+
+   python merge_mimic_pneumonia.py
+
+The script will:
+   ✓ Load MIMIC-IV patient data
+   ✓ Find pneumonia patients (ICD codes 480-487 & J12-J18)
+   ✓ Load MIMIC-CXR chest X-ray data
+   ✓ Merge and filter for pneumonia patients only
+   ✓ Save results to: D:\6th SEM\CAPPY\DATASET\output\
+
+
+📊 OUTPUT FILES
+═══════════════════════════════════════════════════════════════
+
+After running, you'll get these files:
+
+   📄 pneumonia_patients.csv       - Patient demographics
+   📄 pneumonia_admissions.csv     - Hospital admissions
+   📄 pneumonia_diagnoses.csv      - Diagnosis codes
+   📄 pneumonia_cxr_metadata.csv   - Chest X-ray metadata
+   📄 pneumonia_merged_data.csv    - Combined dataset
+   📄 summary.json                  - Summary statistics
+
+
+🔍 VERIFY YOUR SETUP
+═══════════════════════════════════════════════════════════════
+
+Before running, make sure:
+
+   ✅ Both datasets are EXTRACTED (not ZIP files)
+   
+   ✅ MIMIC-IV folder contains:
+      └── hosp/
+          ├── diagnoses_icd.csv (or .csv.gz)
+          ├── patients.csv (or .csv.gz)
+          └── admissions.csv (or .csv.gz)
+   
+   ✅ MIMIC-CXR folder contains:
+      └── mimic-cxr-2.0.0-metadata.csv (or .csv.gz)
+
+
+❌ COMMON ERRORS & FIXES
+═══════════════════════════════════════════════════════════════
+
+Error: "File not found"
+   → Run: python find_my_datasets.py
+   → Double-check your paths in merge_mimic_pneumonia.py
+
+Error: "Module not found"
+   → Run: pip install -r requirements.txt
+
+Error: No pneumonia patients found
+   → Check that diagnoses_icd.csv file exists in MIMIC-IV
+   → Verify the file contains ICD codes
+
+
+📞 NEED HELP?
+═══════════════════════════════════════════════════════════════
+
+1. Read the full README.md for detailed documentation
+2. Check that your paths are correct (use raw strings: r"path")
+3. Make sure datasets are extracted, not zipped
+4. Verify Python 3.8+ is installed: python --version
+
+
+═══════════════════════════════════════════════════════════════
+           Ready? Update paths and run the script! 🚀
+═══════════════════════════════════════════════════════════════

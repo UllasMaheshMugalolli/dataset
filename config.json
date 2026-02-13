@@ -1,0 +1,6 @@
+{
+  "mimic_iv_path": "D:\\path\\to\\mimic-iv-3.1",
+  "mimic_cxr_path": "D:\\path\\to\\mimic-cxr",
+  "output_path": "D:\\6th SEM\\CAPPY\\DATASET\\output",
+  "description": "Update the paths above to match your local dataset locations"
+}
